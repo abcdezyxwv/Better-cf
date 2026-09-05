@@ -373,7 +373,9 @@ input[type="text"], input[type="password"], input[type="email"], input[type="num
 #sidebar form:has(input[type="file"]) table,
 #sidebar form:has(input[type="file"]) tbody,
 #sidebar form:has(input[type="file"]) tr,
-#sidebar form:has(input[type="file"]) td { display: block !important; width: 100% !important; box-sizing: border-box; }
+#sidebar form:has(input[type="file"]) td { display: block !important; width: 100% !important; height: auto !important; line-height: normal !important; box-sizing: border-box; }
+#sidebar form:has(input[type="file"]) tr:has(> td:empty:first-child) { margin: 0 !important; }
+#sidebar form:has(input[type="file"]) .programTypeNotice { display: block; position: static !important; margin-top: 4px; }
 #sidebar form:has(input[type="file"]) table { padding: 10px 14px; margin: 0 !important; }
 #sidebar form:has(input[type="file"]) tr { margin-bottom: 10px; }
 #sidebar form:has(input[type="file"]) tr,
