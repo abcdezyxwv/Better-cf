@@ -40,28 +40,33 @@ a:hover { text-decoration: underline !important; }
 #header .top-menu { float: none !important; margin: 0 !important; color: var(--pg-muted); }
 #header .top-menu a { margin: 0 4px; }
 
-/* Top menu (problems / contests / …) */
-.menu {
-  background: var(--pg-card) !important;
-  border: 1px solid var(--pg-border) !important;
-  border-radius: var(--pg-radius) !important;
-  box-shadow: var(--pg-shadow);
+/* Page bar: .color-box.blue-box > .text > .page-name + .menu */
+.blue-box > .text:has(> .menu) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   padding: 6px 10px !important;
-  margin: 0 0 16px !important;
-  display: flex; align-items: center; flex-wrap: wrap; gap: 2px;
 }
-.menu span, .menu .active {
+.blue-box > .text:has(> .menu) > br { display: none; }
+.page-name { float: none !important; margin: 0 auto 0 6px !important; font-size: 15px !important; font-weight: 600 !important; white-space: nowrap; }
+.menu {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.menu span {
   float: none !important;
-  padding: 6px 12px !important;
-  border-radius: 6px !important;
+  padding: 0 !important;
   font-size: 13.5px !important;
   font-weight: 500 !important;
+  border-radius: 6px !important;
 }
-.menu span a { color: var(--pg-text) !important; }
-.menu span:hover { background: var(--pg-accent-soft); }
-.menu .active { background: var(--pg-accent) !important; color: #fff !important; }
-.menu .active a { color: #fff !important; }
-.page-name { float: none !important; margin: 0 auto 0 4px !important; font-size: 15px !important; font-weight: 600 !important; order: -1; padding: 6px 8px; }
+.menu span:not(:has(a)) { width: 1px; height: 18px; margin: 0 6px; background: var(--pg-border); color: transparent; overflow: hidden; }
+.menu span a { display: block; padding: 6px 12px; color: var(--pg-text) !important; border-radius: 6px; }
+.menu span a:hover { background: var(--pg-accent-soft); text-decoration: none !important; }
+.menu .active a { background: var(--pg-accent) !important; color: #fff !important; }
 
 /* Colored boxes → cards */
 .color-box {
@@ -109,6 +114,7 @@ a:hover { text-decoration: underline !important; }
 .grid, .test-table, .stress-table, .invocation-table, table.tablesorter {
   width: 100% !important;
   margin: 0 0 16px !important;
+  font-size: 13.5px;
   border-collapse: separate !important;
   border-spacing: 0 !important;
   background: var(--pg-card) !important;
@@ -119,14 +125,25 @@ a:hover { text-decoration: underline !important; }
 }
 .grid caption {
   text-align: left;
-  padding: 10px 14px;
-  font-size: 15px !important;
+  padding: 0 2px 8px;
+  margin-top: 0 !important;
+  font-size: 16px !important;
   font-weight: 600;
-  background: var(--pg-card);
-  border: 1px solid var(--pg-border);
-  border-bottom: 0;
-  border-radius: var(--pg-radius) var(--pg-radius) 0 0;
+  color: var(--pg-text);
 }
+.grid caption label { font-weight: 400; color: var(--pg-muted); }
+.problem-list-grid td, .problem-list-grid th { vertical-align: middle; }
+.problem-list-grid .problemName { font-weight: 500; }
+.problem-list-grid .metaCell, .problem-list-grid .small { color: var(--pg-muted); line-height: 1.45; }
+.problem-list-grid .metaCell a { color: var(--pg-muted) !important; }
+.problem-list-grid img.problemStar { opacity: .5; }
+.problem-list-grid td[style*="font-size:11px"] { color: var(--pg-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.CONTINUE_EDIT_SESSION, .START_EDIT_SESSION {
+  display: inline-block; padding: 3px 10px; border-radius: 6px;
+  background: var(--pg-accent-soft); font-weight: 500; white-space: nowrap;
+}
+.DISCARD_EDIT_SESSION { color: var(--pg-muted) !important; margin-left: 6px; font-size: 12.5px; }
+.DISCARD_EDIT_SESSION:hover { color: #b91c1c !important; }
 .grid tr th, .grid thead td, table.tablesorter thead tr .header,
 .test-table th, .stress-table th, .invocation-table th {
   background: #fafbfc !important;
@@ -152,7 +169,10 @@ a:hover { text-decoration: underline !important; }
 .grid:not(.disableTrHoverHighlight) tbody tr:hover:not(:only-child) td { background-color: var(--pg-accent-soft) !important; }
 .grid:not(.disableTrHoverHighlight) tbody tr:hover:not(:only-child).checked td { background-color: #dbeafe !important; }
 .checkboxGrid .checked td { background: var(--pg-accent-soft) !important; }
-.invalidRow td { background: #fff3f3 !important; }
+.invalidRow td { background: #fff5f5 !important; }
+.invalidRow td:first-child { box-shadow: inset 3px 0 0 #f87171; }
+.package-status { font-size: 12px; color: var(--pg-muted); }
+.package-status .pending { color: #b45309; }
 .under, .under * { color: var(--pg-muted) !important; }
 table.problem-list-grid .package-status { font-size: 12px !important; }
 .slowest-run { background: #fff8e1 !important; }
@@ -160,6 +180,20 @@ td.suspicious-run, td.violate-tag-run { background: #fff3f3 !important; }
 .tableCaptionPaginationHolder { padding: 6px 0; }
 .pagination a { display: inline-block; padding: 3px 9px; border: 1px solid var(--pg-border); border-radius: 6px; background: var(--pg-card); margin: 0 1px; }
 .pagination a.active { background: var(--pg-accent) !important; color: #fff !important; border-color: var(--pg-accent) !important; }
+
+/* Problem group filters (right column) */
+.problemGroups .color-box {
+  float: none !important;
+  width: auto !important;
+  margin: 0 0 8px !important;
+  box-shadow: none;
+}
+.problemGroups .color-box .text { padding: 10px 12px !important; }
+.problemGroups .color-box .link { font-weight: 600; }
+.problemGroups .details-link { color: var(--pg-muted) !important; }
+.problemGroups .brown-box { background: var(--pg-card) !important; }
+.problemGroups .newProblemGroup, .problemGroups > a { display: inline-block; margin-top: 4px; font-size: 12.5px; }
+td[valign="top"][style*="250px"] { padding-left: 16px; }
 
 /* Edit / commit forms */
 .edit-info-box, .commit-form {
