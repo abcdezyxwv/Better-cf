@@ -34,40 +34,99 @@ a:hover { text-decoration: underline !important; }
 #header .lang-chooser a { color: var(--cf-muted) !important; }
 
 /* Main nav */
-.menu-box { border: 0 !important; background: transparent !important; box-shadow: none !important; }
-.main-menu-list, .second-level-menu-list {
-  background: var(--cf-card) !important;
-  border: 1px solid var(--cf-border) !important;
-  border-radius: var(--cf-radius) !important;
-  padding: 4px 8px !important;
-  box-shadow: var(--cf-shadow);
+.menu-box {
+  height: auto !important;
+  line-height: normal !important;
+  padding: 6px 10px !important;
+  margin: 0 0 16px !important;
 }
-.main-menu-list li, .second-level-menu-list li {
-  background: transparent !important;
-  border: 0 !important;
+.menu-box .menu-list-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.menu-box .menu-list-container > br { display: none; }
+.menu-box .menu-list-container form { margin-left: auto; }
+.main-menu-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  margin: 0 !important;
   padding: 0 !important;
 }
-.main-menu-list li a, .second-level-menu-list li a {
-  display: inline-block;
-  padding: 8px 12px !important;
+.main-menu-list li {
+  float: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  font-family: var(--cf-font) !important;
+}
+.main-menu-list li a {
+  display: block;
+  padding: 7px 12px !important;
   border-radius: 6px !important;
   font-weight: 500 !important;
   color: var(--cf-text) !important;
   text-transform: none !important;
   letter-spacing: 0 !important;
   font-size: 13.5px !important;
+  line-height: 1.4 !important;
 }
-.main-menu-list li a:hover, .second-level-menu-list li a:hover {
-  background: var(--cf-accent-soft) !important;
-  text-decoration: none !important;
+.main-menu-list li a:hover { background: var(--cf-accent-soft) !important; text-decoration: none !important; }
+.main-menu-list li.current a { background: var(--cf-accent) !important; color: #fff !important; }
+.main-menu-list li .edu-menu-item { color: inherit !important; }
+.menu-box input.search {
+  width: 200px;
+  padding: 6px 10px 6px 30px !important;
+  background: #f6f7f9 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'><circle cx='11' cy='11' r='7'/><path d='M20 20l-3.5-3.5'/></svg>") no-repeat 10px center !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--cf-border) !important;
 }
-.main-menu-list li.current a, .second-level-menu-list li.current a,
-.main-menu-list li.selectedLava a {
-  background: var(--cf-accent) !important;
-  color: #fff !important;
+
+/* Second-level menu (contest / problem tabs) */
+.second-level-menu {
+  top: -22px !important;
+  display: flex;
+  align-items: center;
+  height: 32px;
+  box-sizing: border-box;
+  padding: 0 6px;
+  background: var(--cf-card);
+  border: 1px solid var(--cf-border);
+  border-radius: var(--cf-radius);
+  box-shadow: var(--cf-shadow);
+  white-space: nowrap;
 }
-.second-level-menu-list { margin-top: 8px !important; }
-.backLava, .selectedLava { background: transparent !important; }
+.second-level-menu > span { color: var(--cf-border); margin: 0 6px; }
+.second-level-menu-list {
+  display: flex !important;
+  flex-wrap: nowrap;
+  height: auto !important;
+  align-items: center;
+  overflow: visible !important;
+  gap: 2px;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.second-level-menu-list li { float: none !important; margin: 0 !important; font-family: var(--cf-font) !important; }
+.second-level-menu-list li.backLava, .second-level-menu-list li.backLava .leftLava { display: none !important; }
+.second-level-menu-list li.noLava { width: 1px; height: 18px; margin: 0 6px !important; background: var(--cf-border); align-self: center; }
+.second-level-menu-list li.noLava a { display: none; }
+.second-level-menu-list li a {
+  display: block;
+  padding: 4px 10px !important;
+  border-radius: 6px !important;
+  font-weight: 500 !important;
+  color: var(--cf-text) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-size: 13.5px !important;
+  line-height: 1.4 !important;
+}
+.second-level-menu-list li a:hover { background: var(--cf-accent-soft) !important; text-decoration: none !important; }
+.second-level-menu-list li a:not([href]) { display: none; }
+.second-level-menu-list li.current a, .second-level-menu-list li.selectedLava a { background: var(--cf-accent) !important; color: #fff !important; }
 
 /* Cards (roundbox) */
 .roundbox {
