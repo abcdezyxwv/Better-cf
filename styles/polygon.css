@@ -58,13 +58,30 @@ a:hover { text-decoration: underline !important; }
 }
 .menu span {
   float: none !important;
+  position: static !important;
+  top: auto !important;
+  margin: 0 !important;
   padding: 0 !important;
+  line-height: normal !important;
+  vertical-align: middle;
   font-size: 13.5px !important;
   font-weight: 500 !important;
   border-radius: 6px !important;
 }
 .menu span:not(:has(a)) { width: 1px; height: 18px; margin: 0 6px; background: var(--pg-border); color: transparent; overflow: hidden; }
-.menu span a { display: block; padding: 6px 10px; color: var(--pg-text) !important; border-radius: 6px; }
+.menu span a {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  box-sizing: border-box;
+  position: static !important;
+  top: auto !important;
+  margin: 0 !important;
+  padding: 0 10px;
+  line-height: 1 !important;
+  color: var(--pg-text) !important;
+  border-radius: 6px;
+}
 .menu span a:hover { background: var(--pg-accent-soft); text-decoration: none !important; }
 .menu .active a { background: var(--pg-accent) !important; color: #fff !important; }
 
