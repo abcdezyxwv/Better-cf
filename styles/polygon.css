@@ -330,7 +330,11 @@ pre, pre.prettyprint, pre code.hljs, .interactionLog pre, .testSource {
   max-height: none !important;
   overflow: visible !important;
 }
-.popup { padding: 18px 24px 22px !important; box-sizing: border-box; }
+.popup { padding: 18px 24px 22px !important; box-sizing: border-box; min-width: 360px; }
+.popup .popup-close { top: 14px !important; right: 14px !important; }
+.popup .title { margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--pg-border); }
+.popup label { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.popup label input { flex: 1 1 auto; min-width: 0; }
 .popup table { width: 100%; }
 .popup td { padding: 6px 4px !important; vertical-align: middle; }
 .popup .title { font-weight: 600; font-size: 16px; }
