@@ -375,7 +375,9 @@ input[type="text"], input[type="password"], input[type="email"], input[type="num
 #sidebar form:has(input[type="file"]) tr,
 #sidebar form:has(input[type="file"]) td { display: block !important; width: 100% !important; height: auto !important; line-height: normal !important; box-sizing: border-box; }
 #sidebar form:has(input[type="file"]) tr:has(> td:empty:first-child) { margin: 0 !important; }
-#sidebar form:has(input[type="file"]) .programTypeNotice { display: block; position: static !important; margin-top: 4px; }
+#sidebar form:has(input[type="file"]) tr:has(> td:empty:first-child) > td { margin: 0 !important; line-height: 0 !important; font-size: 0; }
+#sidebar form:has(input[type="file"]) .programTypeNotice { display: block; position: static !important; font-size: 12px; line-height: 1.4; }
+#sidebar form:has(input[type="file"]) .programTypeNotice:empty { display: none; }
 #sidebar form:has(input[type="file"]) table { padding: 10px 14px; margin: 0 !important; }
 #sidebar form:has(input[type="file"]) tr { margin-bottom: 10px; }
 #sidebar form:has(input[type="file"]) table { padding-bottom: 14px; }
@@ -383,12 +385,15 @@ input[type="text"], input[type="password"], input[type="email"], input[type="num
 #sidebar form:has(input[type="file"]) td,
 #sidebar form:has(input[type="file"]) td > * { position: static !important; float: none !important; top: auto !important; left: auto !important; margin-top: 0 !important; }
 #sidebar form:has(input[type="file"]) input[type="file"] { display: block; opacity: 1 !important; height: auto !important; }
-#sidebar form:has(input[type="file"]) tr:last-child { margin: 0 !important; }
-#sidebar form:has(input[type="file"]) tr:has(input[type="file"]) { margin-bottom: 4px !important; }
+#sidebar form:has(input[type="file"]) tr:last-child { margin: 14px 0 0 !important; }
+#sidebar form:has(input[type="file"]) tr:has(input[type="file"]) { margin-bottom: 0 !important; }
+#sidebar form:has(input[type="file"]) input[type="file"] { margin: 0 !important; line-height: normal; }
 #sidebar form:has(input[type="file"]) td { padding: 0 !important; text-align: left; }
 #sidebar form:has(input[type="file"]) td:first-child:not(:only-child) { font-size: 12.5px; color: var(--cf-muted); margin-bottom: 4px; }
 #sidebar form:has(input[type="file"]) tr:has(input[type="file"]) > td:first-child { display: none !important; }
 #sidebar form:has(input[type="file"]) td:only-child { text-align: center; }
+#sidebar form:has(input[type="file"]) td:only-child div { display: block !important; line-height: 0; }
+#sidebar form:has(input[type="file"]) td:only-child input[type="submit"] { display: block; margin: 0 auto !important; }
 #sidebar form:has(input[type="file"]) select { width: 100% !important; }
 #sidebar form:has(input[type="file"]) input[type="file"] { max-width: 100%; width: 100%; font-size: 13px; }
 #sidebar form:has(input[type="file"]) input[type="submit"] { width: 100%; padding: 8px 14px !important; }

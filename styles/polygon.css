@@ -48,11 +48,14 @@ a:hover { text-decoration: underline !important; }
   padding: 6px 10px !important;
 }
 .blue-box > .text:has(> .menu) > br { display: none; }
-.page-name { float: none !important; margin: 0 auto 0 6px !important; font-size: 15px !important; font-weight: 600 !important; white-space: nowrap; }
+.page-name { float: none !important; display: flex; align-items: center; height: 30px; padding: 0 !important; margin: 0 auto 0 6px !important; font-size: 15px !important; line-height: 1 !important; font-weight: 600 !important; white-space: nowrap; }
 .menu {
   display: flex;
   flex-direction: row-reverse;
   align-items: center;
+  min-height: 30px;
+  margin: 0 !important;
+  padding: 0 !important;
   flex-wrap: wrap;
   gap: 2px;
 }
