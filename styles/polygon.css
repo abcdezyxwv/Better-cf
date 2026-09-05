@@ -78,6 +78,9 @@ a:hover { text-decoration: underline !important; }
 .grey-box, .gray-box, .brown-box {
   background: #f1f3f5 !important;
   border-color: var(--pg-border) !important;
+  border-radius: 6px !important;
+}
+.grey-box.compact, .tags .grey-box {
   border-radius: 999px !important;
   padding: 1px 8px !important;
   color: var(--pg-muted) !important;
