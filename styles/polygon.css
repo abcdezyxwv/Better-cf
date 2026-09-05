@@ -357,6 +357,12 @@ pre, pre.prettyprint, pre code.hljs, .interactionLog pre, .testSource {
 .popup label { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
 .popup label input { flex: 1 1 auto; min-width: 0; }
 .popup table { width: 100%; }
+.popup .grid { margin: 0 !important; box-shadow: none; table-layout: fixed; }
+.popup .grid td:first-child { width: 5em; color: var(--pg-muted); white-space: nowrap; }
+.popup .grid td { text-align: left; word-break: break-all; }
+.popup .grid .key, .popup .grid .secret { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; user-select: all; }
+.popup:has(.view-api-key-dialog) { width: 480px !important; }
+.popup:has(.create-api-key-form) { width: 400px !important; }
 .popup td { padding: 6px 4px !important; vertical-align: middle; }
 .popup .title { font-weight: 600; font-size: 16px; }
 .popup .subtitle { color: var(--pg-muted); }
