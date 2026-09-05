@@ -369,11 +369,20 @@ input[type="text"], input[type="password"], input[type="email"], input[type="num
   max-width: 100%;
   transition: border-color .15s, box-shadow .15s;
 }
-#sidebar form table { width: 100% !important; table-layout: fixed; box-sizing: border-box; padding: 10px 14px; margin: 0 !important; }
-#sidebar form td { padding: 4px 3px !important; }
-#sidebar form td.field-name { width: 32%; white-space: nowrap; }
-#sidebar form select { width: 100% !important; }
-#sidebar form input[type="file"] { max-width: 100%; font-size: 13px; }
+/* Sidebar submit form: stack label above control so nothing overflows */
+#sidebar form:has(input[type="file"]) table,
+#sidebar form:has(input[type="file"]) tbody,
+#sidebar form:has(input[type="file"]) tr,
+#sidebar form:has(input[type="file"]) td { display: block !important; width: 100% !important; box-sizing: border-box; }
+#sidebar form:has(input[type="file"]) table { padding: 10px 14px; margin: 0 !important; }
+#sidebar form:has(input[type="file"]) tr { margin-bottom: 10px; }
+#sidebar form:has(input[type="file"]) td { padding: 0 !important; text-align: left; }
+#sidebar form:has(input[type="file"]) td:first-child:not(:only-child) { font-size: 12.5px; color: var(--cf-muted); margin-bottom: 4px; }
+#sidebar form:has(input[type="file"]) tr:has(input[type="file"]) > td:first-child { display: none !important; }
+#sidebar form:has(input[type="file"]) td:only-child { text-align: center; }
+#sidebar form:has(input[type="file"]) select { width: 100% !important; }
+#sidebar form:has(input[type="file"]) input[type="file"] { max-width: 100%; width: 100%; font-size: 13px; }
+#sidebar form:has(input[type="file"]) input[type="submit"] { width: 100%; padding: 8px 14px !important; }
 input:focus, select:focus, textarea:focus {
   outline: none !important;
   border-color: var(--cf-accent) !important;
