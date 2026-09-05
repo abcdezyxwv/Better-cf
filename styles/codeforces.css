@@ -38,7 +38,7 @@ a:hover { text-decoration: underline !important; }
   height: auto !important;
   line-height: normal !important;
   padding: 6px 10px !important;
-  margin: 0 0 16px !important;
+  margin: 0 14px 16px !important;
 }
 .menu-box .menu-list-container {
   display: flex;
@@ -90,6 +90,7 @@ a:hover { text-decoration: underline !important; }
 /* Second-level menu (contest / problem tabs) */
 .second-level-menu {
   top: -22px !important;
+  left: 14px !important;
   display: flex;
   align-items: center;
   height: 32px;
@@ -391,6 +392,8 @@ input[type="submit"]:hover, input[type="button"]:hover, button:hover { filter: b
 
 /* Footer */
 #footer {
+  margin-left: 14px !important;
+  margin-right: 14px !important;
   color: var(--cf-muted) !important;
   font-size: 12px !important;
   padding: 24px 0 !important;
