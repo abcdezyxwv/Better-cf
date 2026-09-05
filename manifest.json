@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Codeforces + Polygon Facelift",
+  "name": "Cf++",
   "version": "1.0.0",
   "description": "Cleaner fonts, spacing, cards and tables for Codeforces and Polygon. Rating and verdict colors are untouched.",
   "icons": {
@@ -9,7 +9,7 @@
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "Toggle Facelift"
+    "default_title": "Toggle Cf++"
   },
   "permissions": [
     "storage",

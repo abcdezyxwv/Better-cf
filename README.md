@@ -1,4 +1,4 @@
-# Codeforces + Polygon Facelift
+# Cf++
 
 A tiny Chrome extension (Manifest V3) that restyles [Codeforces](https://codeforces.com) and [Polygon](https://polygon.codeforces.com): system font, card layout with soft shadows, cleaner tables, pill-style limits on problem pages, and a tidier Polygon header/menu/grids. Rating and verdict colors are left untouched.
 
@@ -30,5 +30,5 @@ Colors and fonts are CSS variables at the top of each stylesheet (`--cf-*` / `--
 ## Packaging a zip
 
 ```sh
-zip -r cf-facelift.zip manifest.json background.js styles icons
+zip -r cfpp.zip manifest.json background.js styles icons
 ```
