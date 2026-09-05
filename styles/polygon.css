@@ -292,14 +292,35 @@ input[type="submit"]:hover, input[type="button"]:hover, button:not(.link):hover 
 button.link { color: var(--pg-accent) !important; }
 
 /* Statements / tests sub-menus */
-.statements .statements-menu, .invocations .tests-menu {
-  background: var(--pg-card);
-  border: 1px solid var(--pg-border);
-  border-radius: var(--pg-radius);
-  padding: 6px 10px;
-  margin-bottom: 12px;
+div.statements-menu:not(.color-box) { margin: 0 !important; padding: 0 !important; }
+.color-box.statements-menu, .color-box.tests-menu { margin: 0 0 16px !important; }
+.color-box.statements-menu > .text, .color-box.tests-menu > .text {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px !important;
 }
-.statements .statements-menu *, .invocations .tests-menu * { padding: 4px 8px; border-radius: 6px; }
+.color-box.statements-menu > .text > #right, .color-box.tests-menu > .text > #right {
+  float: none !important;
+  order: 2;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.color-box.statements-menu > .text > a, .color-box.tests-menu > .text > a,
+.color-box.statements-menu > .text > #right > a, .color-box.tests-menu > .text > #right > a {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 6px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.color-box.statements-menu > .text > a:hover, .color-box.statements-menu > .text > #right > a:hover { background: var(--pg-accent-soft); text-decoration: none !important; }
+.color-box.statements-menu > .text > a.statement-languageA { background: var(--pg-accent) !important; color: #fff !important; }
+.color-box.statements-menu > .text > #right > a.submit { background: transparent !important; color: var(--pg-accent) !important; }
 
 /* Code & logs */
 pre, pre.prettyprint, pre code.hljs, .interactionLog pre, .testSource {
