@@ -113,12 +113,16 @@ a:hover { text-decoration: underline !important; }
   padding: 0 !important;
   margin: 0 !important;
 }
-.second-level-menu-list li { float: none !important; margin: 0 !important; font-family: var(--cf-font) !important; }
+.second-level-menu-list li { float: none !important; position: static !important; top: auto !important; margin: 0 !important; padding: 0 !important; font-family: var(--cf-font) !important; }
 .second-level-menu-list li.backLava, .second-level-menu-list li.backLava .leftLava { display: none !important; }
 .second-level-menu-list li.noLava { width: 1px; height: 18px; margin: 0 6px !important; background: var(--cf-border); align-self: center; }
 .second-level-menu-list li.noLava a { display: none; }
 .second-level-menu-list li a {
   display: block;
+  position: static !important;
+  top: auto !important;
+  left: auto !important;
+  margin: 0 !important;
   padding: 4px 10px !important;
   border-radius: 6px !important;
   font-weight: 500 !important;
@@ -361,8 +365,15 @@ input[type="text"], input[type="password"], input[type="email"], input[type="num
   font-family: var(--cf-font) !important;
   font-size: 13.5px !important;
   background: #fff !important;
+  box-sizing: border-box !important;
+  max-width: 100%;
   transition: border-color .15s, box-shadow .15s;
 }
+#sidebar form table { width: 100% !important; table-layout: fixed; box-sizing: border-box; padding: 10px 14px; margin: 0 !important; }
+#sidebar form td { padding: 4px 3px !important; }
+#sidebar form td.field-name { width: 32%; white-space: nowrap; }
+#sidebar form select { width: 100% !important; }
+#sidebar form input[type="file"] { max-width: 100%; font-size: 13px; }
 input:focus, select:focus, textarea:focus {
   outline: none !important;
   border-color: var(--cf-accent) !important;
