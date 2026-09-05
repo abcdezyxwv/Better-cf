@@ -33,11 +33,12 @@ a:hover { text-decoration: underline !important; }
   width: auto !important;
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
 }
+#header > br { display: none; }
 #header .info { float: none !important; display: flex; align-items: baseline; gap: 12px; }
 #header .info a { margin: 0 !important; }
 #header .info .title { font-size: 22px !important; font-weight: 700 !important; color: var(--pg-text) !important; letter-spacing: -.02em; }
 #header .info .mission { color: var(--pg-muted) !important; font-style: normal !important; margin: 0 !important; font-size: 12.5px; }
-#header .top-menu { float: none !important; margin: 0 !important; color: var(--pg-muted); }
+#header .top-menu { float: none !important; margin: 0 0 0 auto !important; color: var(--pg-muted); }
 #header .top-menu a { margin: 0 4px; }
 
 /* Page bar: .color-box.blue-box > .text > .page-name + .menu */
