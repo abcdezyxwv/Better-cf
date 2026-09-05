@@ -179,7 +179,7 @@ a:hover { text-decoration: underline !important; }
   font-size: 12.5px !important;
   padding: 0 0 12px 0 !important;
 }
-.topic .content { padding: 0 !important; }
+.topic .content { padding: 4px 0 4px 16px !important; border-left: 3px solid var(--cf-border) !important; }
 .topic .roundbox.meta {
   box-shadow: none !important;
   background: #fafbfc !important;
