@@ -64,7 +64,7 @@ a:hover { text-decoration: underline !important; }
   border-radius: 6px !important;
 }
 .menu span:not(:has(a)) { width: 1px; height: 18px; margin: 0 6px; background: var(--pg-border); color: transparent; overflow: hidden; }
-.menu span a { display: block; padding: 6px 12px; color: var(--pg-text) !important; border-radius: 6px; }
+.menu span a { display: block; padding: 6px 10px; color: var(--pg-text) !important; border-radius: 6px; }
 .menu span a:hover { background: var(--pg-accent-soft); text-decoration: none !important; }
 .menu .active a { background: var(--pg-accent) !important; color: #fff !important; }
 
@@ -159,7 +159,7 @@ a:hover { text-decoration: underline !important; }
   background-image: none !important;
 }
 .grid tr td, .test-table td, .stress-table td, .invocation-table td, .test-table .test-table-td, .stress-table .stress-table-td {
-  padding: 8px 12px !important;
+  padding: 6px 8px !important;
   border: 0 !important;
   border-bottom: 1px solid var(--pg-border) !important;
   background: transparent;
@@ -195,16 +195,46 @@ td.suspicious-run, td.violate-tag-run { background: #fff3f3 !important; }
 .problemGroups .newProblemGroup, .problemGroups > a { display: inline-block; margin-top: 4px; font-size: 12.5px; }
 td[valign="top"][style*="250px"] { padding-left: 16px; }
 
+/* Two-column problem layout: main + 300px info sidebar */
+table:has(> tbody > tr > td > .edit-info-box),
+table:has(> tbody > tr > td > .edit-info-box) > tbody,
+table:has(> tbody > tr > td > .edit-info-box) > tbody > tr {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+}
+table:has(> tbody > tr > td > .edit-info-box) > tbody > tr > td {
+  display: block;
+  box-sizing: border-box;
+}
+table:has(> tbody > tr > td > .edit-info-box) > tbody > tr > td[width="100%"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+}
+table:has(> tbody > tr > td > .edit-info-box) > tbody > tr > td:has(> .edit-info-box) {
+  flex: 0 0 316px;
+  width: 316px;
+  padding-left: 16px;
+}
+.test-table td, .test-table .test-table-td { padding: 5px 6px !important; font-size: 13px; }
+.test-table pre, .test-table .ace_editor { font-size: 12px !important; }
+
 /* Edit / commit forms */
 .edit-info-box, .commit-form {
   background: var(--pg-card);
   border: 1px solid var(--pg-border);
   border-radius: var(--pg-radius);
   box-shadow: var(--pg-shadow);
-  padding: 14px 18px;
+  box-sizing: border-box;
+  max-width: 100%;
   margin-bottom: 16px;
 }
-.edit-info-box td, .commit-form td, .left-form td { padding: 5px 8px !important; }
+.edit-info-box .text { padding: 10px 12px !important; }
+.edit-info-box table { width: 100% !important; max-width: 100%; }
+.edit-info-box td { padding: 2px 4px !important; font-size: 13px; line-height: 1.4; }
+.edit-info-box input[type="text"], .edit-info-box input:not([type]) { max-width: 100%; box-sizing: border-box; }
+.commit-form td, .left-form td { padding: 5px 8px !important; }
 .left-form .first-column { color: var(--pg-muted); font-weight: 500; }
 .caption { font-size: 15px !important; font-weight: 600; }
 .backLink { color: var(--pg-muted) !important; }
