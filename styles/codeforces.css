@@ -341,7 +341,20 @@ table.standings .contestant-cell, table.standings td.standings-cell { font-varia
   padding: 2px 10px !important;
   border: 0 !important;
 }
-.problem-statement .tex-font-style-tt, .problem-statement .tex-span { font-family: var(--cf-mono) !important; }
+.problem-statement .tex-span {
+  font-family: var(--cf-font) !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+.problem-statement .tex-span i { font-style: italic; }
+.problem-statement .tex-font-style-tt {
+  font-family: var(--cf-mono) !important;
+  font-size: .92em !important;
+  line-height: inherit !important;
+  background: #f3f4f6;
+  border-radius: 4px;
+  padding: 0 4px;
+}
 .problem-statement .note, .problem-statement .input-specification, .problem-statement .output-specification { margin-top: 12px; }
 .tag-box {
   background: #f1f3f5 !important;
